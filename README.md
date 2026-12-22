@@ -1,6 +1,6 @@
 # Kleitos Gaitanos — Portfolio
 
-A responsive, static portfolio website built with semantic HTML, CSS and vanilla JavaScript. Designed to deploy directly to GitHub Pages without a build step.
+A responsive, static portfolio website built with semantic HTML, CSS and vanilla JavaScript. It can deploy to GitHub Pages or Firebase Hosting without a build step.
 
 ## Before publishing
 
@@ -21,6 +21,15 @@ Open `index.html` in a browser, or use VS Code Live Server.
 5. Wait for the deployment to finish and open the Pages URL.
 6. In the Pages settings, make sure **Enforce HTTPS** is enabled when the certificate is ready.
 
+## Deploy with Firebase Hosting
+
+1. Install the Firebase CLI: `npm install -g firebase-tools`.
+2. Sign in with the Google account that owns the Firebase project: `firebase login`.
+3. Select the Firebase project: `firebase use --add`.
+4. Deploy the site: `firebase deploy --only hosting`.
+
+The included `firebase.json` publishes this folder as static files. Firebase Hosting serves deployed sites over HTTPS.
+
 ## Security and reliability notes
 
 - No API keys, passwords, tokens or private configuration are used in this static site.
@@ -29,6 +38,7 @@ Open `index.html` in a browser, or use VS Code Live Server.
 - The contact email and LinkedIn links point to the owner’s provided profiles.
 - The site uses system fonts and makes no external font requests.
 - GitHub Pages serves the published site over HTTPS once its certificate is provisioned. Do not mix `http://` assets into the site.
+- Firebase Hosting serves deployed sites over HTTPS. Keep Firebase credentials and local project configuration out of the public repository.
 
 ## Structure
 
@@ -37,6 +47,7 @@ Open `index.html` in a browser, or use VS Code Live Server.
 ├── index.html
 ├── styles.css
 ├── script.js
+├── firebase.json
 ├── .nojekyll
 ├── README.md
 └── assets/
